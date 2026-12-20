@@ -12,5 +12,5 @@ http.createServer((req,res)=>{
  let u=new URL(req.url,'http://x');
  if(u.pathname=='/manifest.json'){res.setHeader('content-type','application/json');return res.end(JSON.stringify({name:'VibeGame',short_name:'VibeGame',start_url:'/',display:'standalone',background_color:'#7c3aed',theme_color:'#7c3aed',icons:[{src:icon,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]}))}
  if(u.pathname=='/sw.js'){res.setHeader('content-type','text/javascript');return res.end("self.addEventListener('fetch',e=>{})")}
- res.setHeader('content-type','text/html');res.end(page);
+ res.writeHead(200,{'content-type':'text/html;charset=utf-8'});
 }).listen(process.env.PORT||3000);
